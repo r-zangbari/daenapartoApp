@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود</title>
+    
+   
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+    
+    
+
+
+    <div class="container">
+
+        <h2>ورود</h2>
+        <form action="/auth/login" method="post" class="register" id="myForm">
+            
+            <input  type="email" id="email"  name="email" placeholder="ایمیل" required>
+
+            <input  type="password" id="password"  name="password" placeholder="رمز عبور" required>
+
+            <button type="submit" class="submitName">ورود</button>
+            <a href="/auth/google" class="google-btn">
+            ورود با گوگل
+            </a>
+            
+        </form>
+
+
+            <div class="enter"></div>
+            <p>
+                <a href="/auth/forgot">رمز عبور را فراموش کرده‌ام</a>
+            </p>
+            <p>
+            ایمیلت تأیید نشده؟
+            <a href="/auth/resend">ارسال مجدد لینک تأیید</a>
+            <h3>هنوز ثبت نام نکرده ام</h3>
+            <button class="submitName" onclick="window.location.href='/auth/register';">ثبت نام</button>
+            </p>
+        
+
+            
+            <div class="message-text">
+                
+                <% if (typeof message !== 'undefined') { %>
+                <p><%= message %></p>
+                <% } else { %>
+                    <p></p>
+                <% } %>
+
+                
+
+                <% if (typeof showResend !== "undefined" && showResend) { %>
+                <p>
+                    <a href="/auth/resend">ارسال مجدد لینک تأیید</a>
+                </p>
+                <% } %>
+
+            </div>
+
+
+
+            
+
+
+
+
+
+        </div>
+    
+
+    
+
+    <script type="module" src="/js/index.js"></script>
+    <script src="/js/checkLanguage.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/padcast.css">
+    
+
+    <title>با من باش</title>
+</head>
+<body>
+    <header id="header2" style="position: fixed; right: 0; left: 0; top: 0; z-index: 999;">
+        <!-- محتوای سربرگ بارگذاری می‌شود -->
+    </header>
+
+    <div class="Allpadcast">
+        <div class="Allpadcast">
+                <div class="saidbarOfPadcast">
+                    <a href="#" onclick="showContent('home')">انگیزشی</a>
+                    <a href="#" onclick="showContent('about')">علمی</a>
+                    <a href="#" onclick="showContent('services')">داستان ها</a>
+                    <a href="#" onclick="showContent('contact')">کتاب ها</a>
+                </div>
+
+                <div class="padcasts">
+                    <div id="home" class="content-section active">
+                        <p>انگیزشی</p>
+                    </div>
+
+                    <div id="about" class="content-section">
+                        <p>علمی</p>
+                    </div>
+
+                    <div id="services" class="content-section">
+                        <p>داستان ها</p>
+                    </div>
+
+                    <div id="contact" class="content-section">
+                        <p>کتاب ها</p>
+                    </div>
+                </div>
+                
+
+        
+
+    <script>
+        function showContent(id) {
+        // همه بخش‌ها رو پنهان کن
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.classList.remove('active');
+        });
+
+        // بخش انتخاب‌شده رو نمایش بده
+        document.getElementById(id).classList.add('active');
+        }
+
+    </script>            
+    <script type="module" src="/js/index.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="255.36" height="255.36" viewBox="0 0 19200 19200">
+  <defs>
+    <style>
+      .cls-1 {
+        fill-rule: evenodd;
+        filter: url(#filter);
+      }
+    </style>
+    <filter id="filter" x="7710" y="8136" width="3870" height="4030" filterUnits="userSpaceOnUse">
+      <feGaussianBlur result="blur" stdDeviation="26.333" in="SourceAlpha"/>
+      <feComposite result="composite"/>
+      <feComposite result="composite-2"/>
+      <feComposite result="composite-3"/>
+      <feFlood result="flood" flood-color="#45f80e" flood-opacity="0.32"/>
+      <feComposite result="composite-4" operator="in" in2="composite-3"/>
+      <feBlend result="blend" in2="SourceGraphic"/>
+      <feBlend result="blend-2" in="SourceGraphic"/>
+      <feGaussianBlur result="blur-2" in="SourceAlpha"/>
+      <feFlood result="flood-2" flood-opacity="0.53"/>
+      <feComposite result="composite-5" operator="out" in2="blur-2"/>
+      <feOffset result="offset" dx="-73.54" dy="-61.708"/>
+      <feComposite result="composite-6" operator="in" in2="SourceAlpha"/>
+      <feBlend result="blend-3" mode="multiply" in2="blend-2"/>
+    </filter>
+  </defs>
+  <path id="R_" data-name="R " class="cls-1" d="M7793.79,8376.86l22.48,18.99q298.23,10.92,374.23,29.89,75.93,19.02,102.71,48.94,26.715,29.955,39.42,119.53,12.6,89.655,15.47,399.36l5.6,529.83v1258l-2.8,573.2q-2.8,290.85-21.14,374.9-18.315,84.3-47.82,110.1-29.61,25.8-116.79,42.1-87.24,16.35-348.88,27.1l-22.48,16.4V12061l22.48,21.8q717.51-21.9,804.75-21.8,112.545,0,312.33,5.4,481.11,16.35,495.22,16.4l22.47-21.8v-135.8l-22.47-16.4q-298.335-10.8-374.23-31.1-76.035-20.4-102.71-50.3-26.82-29.85-40.82-119.6-14.1-89.55-16.87-396.7l-2.81-529.7v-1258q0-959.07,42.22-1018.84,261.615-78.825,557.11-78.82,421.98,0,669.64,183.41,247.65,183.36,247.6,542.01,0,399.45-275.8,624.95-275.655,225.48-762.42,225.49-81.645,0-227.9-8.2l-28.15,84.2q506.415,557.1,990.47,1209.1,416.25,562.5,610.6,790.6,236.25-16.35,436.1-16.3,185.7,0,320.7,16.3l25.4-24.5v-127.6l-22.6-21.8q-101.25,0-147.7-8.1-46.5-8.1-111.1-44.8-64.8-36.75-287-317.9-222.3-281.25-416.5-533.9l-399.5-510.8q-205.44-260.85-284.23-366.8,424.845-78.75,666.93-234.99,241.8-156.21,365.7-376.3,123.9-220.065,123.9-448.3,0-342.36-253.3-592.3-253.2-249.915-965.12-249.95-90.045,0-289.79,5.41-540.24,19.14-858.17,19.07-287.025,0-801.95-21.77l-22.48,19v135.89Z"/>
+</svg>

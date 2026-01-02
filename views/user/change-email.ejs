@@ -1,0 +1,25 @@
+
+
+<h2>تغییر ایمیل</h2>
+
+<form method="post" class="register">
+    <input type="email" name="newEmail" placeholder="ایمیل جدید" required />
+    <button class="submitName">ارسال لینک تأیید</button>
+</form>
+
+<div >
+    <% if (error) { %>
+        <p style="color:red"><%= error %></p>
+    <% } %>
+
+    <% if (message) { %>
+        <p style="color:green"><%= message %></p>
+    <% } %>
+
+    <% if (typeof showResend !== "undefined" && showResend) { %>
+        <p>
+            <a href="/auth/resend">ارسال مجدد لینک تأیید</a>
+        </p>
+    <% } %>
+</div>
+

@@ -1,0 +1,105 @@
+body{
+    margin-top: 200px;
+    background-image: url('/image/NatureTechnology.png');
+    background-size:cover;
+    background-position: center;
+    background-repeat:no-repeat;
+    background-attachment:unset;
+    
+}
+
+
+
+.Your-info-bodey{
+
+    display: flex;
+    flex-direction: row;
+    justify-content:space-around;
+    align-items: center;
+    padding: 20px;
+    padding-bottom: 200px;
+    
+    
+    box-shadow:  0px 0px 5px rgba(109, 108, 108, 0.5);
+    
+}
+
+.Nature-img{
+    width: 100%;
+}
+
+.name-info{
+    display: flex;
+    flex-direction: row;
+    border-radius: 50%;
+    
+    padding: 20px;
+    color: rgb(79, 79, 79);
+    
+    border-radius: 5px;
+    box-shadow:inset  0px 0px 5px rgba(109, 108, 108, 0.5);
+    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.5);
+    
+    
+}
+
+.name-info div{
+    margin-right: 50px;
+    
+}
+
+.name-info img{
+    width: 100px;
+    margin: 0 auto;
+    border-style: solid;
+    border-color: #8FBC8F;
+    
+    
+}
+
+.info{
+    
+    padding: 20px;
+}
+
+.info-Edit-body{
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    /* box-shadow:  0px 0px 5px rgba(109, 108, 108, 0.5); */
+    /* background-color: rgb(114, 171, 221); */
+}
+
+.info-Edit-body a{
+    margin: 20px;
+    text-decoration: none;
+    color: blue;
+    &:hover{
+        color:#edaa00;
+        text-shadow: -2px -2px 4px rgba(0, 0, 0, 0.2);
+    }
+}
+
+
+/*====================================ریسپانسیو================================*/
+
+
+@media (max-width: 768px){
+    .Your-info-bodey{
+        flex-direction: column;
+    }
+
+    .name-info{
+
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+    }
+
+    .name-info div{
+        text-align: start;
+        margin: 0 auto;
+        margin-top: 50px;
+    }
+}

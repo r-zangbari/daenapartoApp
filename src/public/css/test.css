@@ -1,0 +1,134 @@
+/* ✅ فونت و جهت صفحه */
+body {
+    font-family: "Vazirmatn", sans-serif;
+    direction: rtl;
+    background: #fafafa;
+    margin: 0;
+    margin-top: 200px;
+    padding-top: 70px; /* فیکس هدر */
+}
+
+/* ✅ بخش کل سایت پادکست‌ها */
+.Allpadcast {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+/* ✅ سایدبار */
+.saidbarOfPadcast {
+    width: 220px;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.saidbarOfPadcast a {
+    text-decoration: none;
+    color: #007b5e;
+    background: #e8fff4;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.saidbarOfPadcast a:hover {
+    background: #00a37a;
+    color: white;
+}
+
+/* ✅ بخش محتوایی */
+.padcasts {
+    flex: 1;
+}
+
+/* ✅ کارت صفحه پالایشگاه */
+header img {
+    width: 100%;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+/* ✅ ویدیو */
+video {
+    width: 100%;
+    max-height: 300px;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+/* ✅ پاراگراف های توضیح */
+.Education_paragraf p {
+    line-height: 1.9;
+    font-size: 16px;
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    margin-bottom: 10px;
+}
+
+/* ✅ لینک‌های درسی */
+.step-list {
+    padding: 0;
+    margin-top: 15px;
+}
+
+.step-list li {
+    background: #FFFFFF;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 8px;
+    list-style: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+}
+
+.step-list li a {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: #007b5e;
+}
+
+/* ✅ فعال‌سازی تب ها */
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* 📱 نسخه موبایل */
+@media (max-width: 768px) {
+
+    .Allpadcast {
+        flex-direction: column;
+    }
+
+    .saidbarOfPadcast {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .saidbarOfPadcast a {
+        flex: 1;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .Education_paragraf p {
+        font-size: 14px;
+    }
+
+    video {
+        max-height: 220px;
+    }
+}

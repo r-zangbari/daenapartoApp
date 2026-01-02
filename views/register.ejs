@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت نام</title>
+
+    <link rel="stylesheet" href="/css/register.css">
+
+</head>
+<body>
+    
+    
+
+
+    <div class="container">
+        <h2>ثبت نام</h2>
+        <form action="/auth/register" method="POST" class="register" id="myForm">
+            
+            <input  type="text" id="name"  name="name" placeholder="نام و نام خانوادگی" required>
+        
+
+            <input  type="text" id="username"  name="username" placeholder="نام کاربری" required>
+
+            
+            <input  type="email" id="email"  name="email" placeholder="ایمیل" required>
+
+            
+            <input  type="password" id="password"  name="password" placeholder="رمز عبور" required>
+
+
+            <button type="submit" class="submitName" >ثبت نام</button>
+        </form>
+        
+        <div class="enter">
+            <h3>قبلا ثبت نام کرده ام</h3>
+            <button class="submitName" onclick="window.location.href='/auth/login';">ورود</button>
+        </div>
+        
+            
+        <div class="message-text">
+            <% if (message) { %>
+            <p><%= message %></p>
+            <p>
+                ایمیل نرسید؟
+                <a href="/auth/resend">ارسال مجدد لینک تأیید</a>
+            </p>
+            <% } %>
+        </div>
+
+
+    </div>
+   
+    
+
+
+
+    <script type="module" src="/js/index.js"></script>
+    <script src="/js/checkLanguage.js"></script>
+    
+    
+</body>
+</html>

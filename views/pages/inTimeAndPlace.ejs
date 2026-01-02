@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/icon/logo3.png">
+    
+    <link rel="stylesheet" href="/css/stylesofsection.css">
+    <link rel="stylesheet" href="/css/index.css">
+    <script src="https://kit.fontawesome.com/42b8ed273c.js" crossorigin="anonymous"></script>
+
+    <title>دائِنا پرتو</title>
+
+
+    <style>
+        #textfarsis{
+            line-height: 3;
+            direction: rtl;
+            text-align:start;
+            margin-right: 20px;
+            
+        }
+
+        #textfarsis dd{
+            margin-right: 20px;
+        }
+        .p-farsi{
+            
+            direction: rtl;
+           text-align:start;
+           font-size: medium;
+          
+        }
+
+        @media screen and (max-width: 600px){
+            #textfarsis{
+                line-height: 2;
+                text-align:center;
+                margin-right: 0;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+    <div>
+        <article class="article1">
+           
+            <section class="section1">
+                 <header dir="rtl">
+                <h2 class="God">به نام خدا</h2>
+                </header>
+                <hr>
+                <div class="stayleChanges">
+                    
+                    <div>
+                        <label for="styleSelect">تنظیم اندازه متن</label>
+                        <select id="styleSelect" class="styleSelect">
+                            <option value="texfarsi">x-lorge</option>
+                            <option value="texfarsi2">large</option>
+                            <option value="texfarsi3">medium</option>
+                            <option value="texfarsi4">medium width:400</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="fontColor" >رنگ فونت</label>
+                        <input type="color" class="fontColor" id="fontColor" value="#000000">
+                    </div>
+                    
+                </div>
+                <hr>
+                <h3 class="God">در این زمان در این مکان</h3>
+                <dl id="textfarsis" class="texfarsi">
+                        <dt>زمان را دیدم اما درک نکردم</dt>
+                        <dd>راه را یافتم اما قصد نکردم</dd>
+                        <dt>اینجا دیگر جایی برای حقیقت نیست</dt>
+                        <dd>اینجا همه باطل,آنچه برای پندار نیست</dd>
+                        <dt>اینجا دیگر جایی برای شفقت نیست</dt>
+                        <dd>اینجا همه ظالم ,آنچه برای شقاوت نیست</dd>
+                        <dt>اینجا دیگر جایی برای معرفت نیست</dt>
+                        <dd>اینجا همه کفر,آنچه برای انکار نیست</dd>
+                        <dt>اینجا دیگر جایی برای کرامت نیست</dt>
+                        <dd>اینجا همه عجز ,انچه برای حقارت نیست</dd>
+                        <p class="p-farsi">
+                        <br>
+                        هنوز اینجا در این مکانم در این زمانم!     
+                        <br>
+                        اینجا دیگر ...
+                
+                        <!-- </pre> -->
+
+                         </p>
+                </dl>
+                
+                <hr>
+                <!-- <div class="backgroundOfImage">
+                    <div class="divv">
+                    <img src="/assets/carmilitry4.png" alt="Militaryvehicle" class="MilitaryVehicle">
+                    <h4>سفیر مخابرات ,نگهبان پاس یک پارک موتوری ساعت اول,1401/08/19</h4>
+                    </div>
+                </div>
+                
+                <hr> -->
+                <div class="stayleChanges">
+                    
+                    <div>
+                        <label for="styleSelect2">تنظیم اندازه متن</label>
+                        <select id="styleSelect2" class="styleSelect">
+                            <option value="texenglish">x-lorge</option>
+                            <option value="texenglish2">large</option>
+                            <option value="texenglish3">medium</option>
+                            <option value="texenglish4">medium width:400</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="fontColor2">رنگ فونت</label>
+                        <input type="color" id="fontColor2" class="fontColor" value="#000000">
+                    </div>
+                    
+                </div>
+                <hr>
+                <h3 class="God">in this place, in this time</h3>
+                <p class="texenglish" id="texenglishs">
+
+                    I saw time, but I did not comprehend it.
+                    <br>
+                    I found the path, yet I did not intend to take it.
+                    <br>
+                    Still, I remain here — in this place, in this moment.
+                    <br>
+                    Here, there is no longer a place for truth — all is falsehood, nothing is left for belief.
+                    <br>
+                    Here, there is no longer a place for compassion — all is cruelty, nothing remains for mercy.
+                    <br>
+                    Here, there is no longer a place for knowledge — all is denial, nothing remains for understanding.
+                    <br>
+                    Here, there is no longer a place for dignity — all is helplessness, nothing remains for honor.
+                    <br>
+                    Here, no longer...
+                </p>
+                <!-- <hr>
+                <div class="backgroundOfImage">
+                    <div>
+                        <img src="/assets/home3.png" alt="Militaryvehicle" class="place1">
+                        <h4>پارک موتوری 1,نگهبان پاس یک پارک موتوری ساعت اول,1401/01/04</h4>
+                    </div>
+                    <div>
+                        <img src="/assets/asayeshga.png" alt="Militaryvehicle" class="place1">
+                        <h4>آسایشگاه سربازان,وقت استراحت</h4>
+                    </div>
+                    <div>
+                        <img src="/assets/home-1.png" alt="Militaryvehicle" class="place1">
+                        <h4>پارک جیب ,نگهبان پاس یک جیب,1401/01/05</h4>
+                    </div>
+                </div> -->
+                
+            </section>
+        </article>
+    </div>
+    <%- include('../partials/footer') %>
+
+    <script type="module" src="/js/index.js"></script>
+    <script type="module" src="/js/stayleChanges.js"></script>
+    
+</body>
+</html>

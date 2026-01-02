@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>menu</title>
+
+    <link rel="stylesheet" href="/css/header.css">
+    <script src="https://kit.fontawesome.com/42b8ed273c.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="headerBar">
+
+<header id="header2">
+    <div class="container-bar">
+
+        <!-- ===== Search & Menu Button ===== -->
+        <div class="search-bar">
+            <form method="GET" action="/search" class="search-form">
+                <input type="text" name="q" class="search-box checkLanguage"  id="live-search-input"  autocomplete="off" placeholder="جستجو" 
+                oninput="checkLanguage();"
+                required
+                >
+
+                <button type="submit" class="search-button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <div id="live-search-results" class="search-results"></div>
+            </form>
+            
+            <button
+                type="button"
+                class="bar-button"
+                onclick="links_bar_function()"
+                aria-label="باز کردن منو"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- ===== Navigation ===== -->
+        <nav id="links-bar" class="links-bar links-bar-visibility">
+            <ul>
+                <li class="About-the-site-nav">
+                    <a href="#">
+                        <i class="fa-solid fa-envelope"></i>
+                        درباره سایت
+                    </a>
+                </li>
+
+                <li class="idea-maker-nav">
+                    <a href="#">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        ایده پرداز
+                    </a>
+                </li>
+
+                <li class="Articles-nav">
+                    <a href="/articles">
+                        <i class="fa-solid fa-newspaper"></i>
+                        مقالات
+                    </a>
+                </li>
+
+                <li class="training-nav">
+                    <a href="/education">
+                        <i class="fa-solid fa-book-open"></i>
+                        آموزش
+                    </a>
+                </li>
+
+                <li class="home-nav">
+                    <a href="/">
+                        <i class="fa-solid fa-house"></i>
+                        خانه
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- ===== Logo & Auth ===== -->
+        <div class="logo-bar">
+            <div class="logo-link-home">
+                <p>دائنا پرتو</p>
+                <a  href="/"><img src="/icon/web-logo.png" alt="لوگوی سایت"></a>
+            </div>
+
+            <div class="auth-buttons">
+                <% if (!user) { %>
+                    <a href="/auth/login" class="login-btn">ورود</a>
+                    <a href="/auth/register" class="register-btn">ثبت‌نام</a>
+                <% } else { %>
+                    <a href="/user" class="register-btn">
+                        <%= user.name %>
+                        <i id="icon" class="fa-solid fa-user"></i>
+                    </a>
+                    <a href="/auth/logout" class="login-btn">خروج</a>
+                <% } %>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<script>
+    const links_bar = document.getElementById("links-bar");
+    function links_bar_function() {
+        links_bar.classList.toggle("links-bar-visibility");
+    } 
+</script>
+<script src="/js/search.js"></script>
+</body>
+</html>

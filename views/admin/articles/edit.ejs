@@ -1,0 +1,7 @@
+<form method="post">
+  <input name="title" value="<%= article.title %>" />
+  <textarea name="excerpt"><%= article.excerpt %></textarea>
+  <textarea name="content"><%= article.content %></textarea>
+  <input name="tags" value="<%= article.tags.join(',') %>" />
+  <button>بروزرسانی</button>
+</form>

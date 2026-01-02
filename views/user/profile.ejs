@@ -1,0 +1,68 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="/css/form.css">
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css"
+/>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+
+
+
+
+<div class="container">
+        <h2 class="issue">پروفایل کاربر</h2>
+        <form method="POST" class="register changeName" id="myForm">
+            <input type="text" name="name" placeholder="نام" value="<%= user.name %>" required />
+
+            <input type="text" name="username" placeholder="نام کاربری" value="<%= user.username %>" required />
+
+            <input type="text" name="phone" value="<%= user.phone || '' %>" placeholder="شماره تماس" />
+
+            <input type="text" name="website" value="<%= user.website || '' %>" placeholder="وبسایت" />
+
+            <textarea name="bio" placeholder="درباره من"><%= user.bio || '' %></textarea>
+            
+            <button class="submitName register-submit">ذخیره</button>
+        </form>
+
+        <div class="error">
+            <% if (error) { %>
+            <p style="color:red"><%= error %></p>
+            <% } %>
+
+            <% if (message) { %>
+                <p style="color:green"><%= message %></p>
+            <% } %>
+        </div>
+
+        
+        <div id="change-email" class="change-email"><%- include('../user/change-email') %></div>
+
+
+        <div id="change-password" class="change-password"><%- include('../user/change-password') %></div>
+
+        
+        <p class="show-email"><%= user.email %> <span>:ایمیل شما </span></p>
+        
+        <div class="upload-profile">
+            <img id="preview" src="<%= user.avatar %>" width="100">
+            <form
+                action="/profile/avatar"
+                method="POST"
+                enctype="multipart/form-data"
+                >
+                <input id="imageInput" type="file" name="avatar" accept="image/*" />
+                <button type="button" class="submitName" id="cropConfirm">آپلود عکس</button>
+            </form>
+        </div>
+
+        <div class="profile-link">
+            <a href="/user">برگشت به داشبورد</a>
+        </div>
+
+</div>
+
+
+<script src="/js/crop.js"></script>

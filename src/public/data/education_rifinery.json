@@ -1,0 +1,28 @@
+
+[
+    {
+    "imag" : "/image/process.png",
+    "url" : "/process",
+    "alt" : "process",
+    "title" : "فرایند ها"
+    },
+    {
+    "imag" : "/image/valve.png",
+    "url" : "",
+    "alt" : "",
+    "title" : "شیر های کنترلی"
+    },
+    {
+    "imag" : "/image/compressors2.png",
+    "url" : "",
+    "alt" : "",
+    "title" : "کمپرسور ها"
+    },
+    {
+    "imag" : "/image/pumps.png",
+    "url" : "",
+    "alt" : "",
+    "title" : "پمپ ها"
+    }
+]
+

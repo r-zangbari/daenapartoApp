@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>کاربران ثبت‌نام‌شده</title>
+</head>
+<body>
+    <h1>کاربران ثبت‌نام‌شده</h1>
+    <ul>
+        <% users.forEach(function(user) { %>
+            <li><strong>name: </strong> <%= user.name %>, 
+            <strong>userName: </strong> <%= user.yousername %></li>,
+            <strong>email: </strong> <%= user.email %></li>
+        <% }) %>
+    </ul>
+</body>
+</html>

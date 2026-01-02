@@ -1,0 +1,187 @@
+
+body{
+    margin-top: 200px;
+}
+
+.article1{
+    margin: 10px;
+    
+    
+    
+}
+
+.God{
+     margin: 50px;
+     text-align: center;
+    
+}
+
+.section1 p{
+    color: rgb(0, 0, 0);
+    
+    line-height: 2;
+    margin: 10px;
+
+}
+
+.textAll{
+    padding: 50px;
+
+}
+
+
+.texfarsi{
+    text-align: end;
+    padding-top: 50px;
+    font-size:x-large;
+    font-weight: bolder;
+}
+.texfarsi2{
+    text-align: end;
+    padding-top: 50px;
+    font-size:large;
+    font-weight: bold;
+}
+
+.texfarsi3{
+    text-align: end;
+    padding-top: 50px;
+    font-size:medium;
+    font-weight: bold;
+}
+.texfarsi4{
+    text-align: end;
+    padding-top: 50px;
+    font-size:medium;
+    font-weight:400;
+}
+
+.texenglish{
+    text-align: start;
+    padding-top: 50px;
+    font-size:x-large;
+    font-weight: bolder;
+    margin-left: 10PX;
+}
+
+.texenglish2{
+    text-align: start;
+    padding-top: 50px;
+    font-size:large;
+    font-weight: bold;
+    margin-left: 10PX;
+}
+
+.texenglish3{
+    text-align: start;
+    padding-top: 50px;
+    font-size:medium;
+    font-weight: bold;
+    margin-left: 10PX;
+}
+.texenglish4{
+    text-align: start;
+    padding-top: 50px;
+    font-size:medium;
+    font-weight:400;
+    margin-left: 10PX;
+}
+
+
+
+.stayleChanges{
+    background-color:#C6E9AF ;
+    display: flex;
+    width: 100%;
+    padding: 5px;
+    justify-content: center;
+    align-items: center;
+    /* position: absolute; */
+    /* transform: translate(120%); */
+    box-shadow:inset 0px 0px 5px rgba(0, 0, 0, 0.3);
+    
+    
+    
+}
+.stayleChanges label{
+    color: red;
+    font-size: small;
+    font-weight: bold;
+}
+
+.styleSelect{
+    border: none;
+    outline: none;
+    border-bottom: solid red 2px;
+    background-color:#E4FBD5 ;
+    padding: 5px;
+    color: red;
+    cursor: pointer;
+}
+.styleSelect :hover{
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.fontColor{
+    border: none;
+    outline: none;
+    padding: 5px;
+    border-bottom: solid red 2px;
+    cursor: pointer;
+    background-color:#E4FBD5 ;
+}
+
+.fontColor :hover{
+    box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.3);
+}
+
+.styleSelect,#fontColor{
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.backgroundOfImage{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+}
+.backgroundOfImage h4{
+    text-align: center;
+}
+
+ 
+
+/*========================================ریسپانسیو============================================*/
+
+
+/* موبایل: 768px و پایین‌تر */
+
+@media (max-width: 768px){
+   .texfarsi{
+        font-weight: 200;
+    }
+    .texfarsi2{
+        
+        font-weight: 200;
+    }
+
+
+    .texenglish{
+        font-weight: 200;
+        
+    }
+
+
+
+
+}
+
+
+
+/* تبلت: 769px تا 1024px */
+
+@media (max-width: 1024px) and (min-width: 769px){
+
+}

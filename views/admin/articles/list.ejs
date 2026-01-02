@@ -1,0 +1,29 @@
+<h2>مقالات</h2>
+
+<a href="/admin/articles/create">➕ مقاله جدید</a>
+
+<table border="1" width="100%">
+  <tr>
+    <th>عنوان</th>
+    <th>content</th>
+    <th>عملیات</th>
+    <th>ویرایش</th>
+    <th>حذف</th>
+  </tr>
+
+  <% articles.forEach(article => { %>
+    <tr>
+      <td><%= article.title %></td>
+      <td><%= article.content %></td>
+      <td>
+        <a href="/<%= article.slug %>">مشاهده</a>
+      </td>
+      <td><a href="/admin/articles/<%= article._id %>/edit">ویرایش</a></td>
+      <td>
+        <form action="/admin/articles/<%= article._id %>/delete" method="post" style="display:inline">
+          <button onclick="return confirm('حذف شود؟')">حذف</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>

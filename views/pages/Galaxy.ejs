@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fa">
+    <head>
+    <meta charset="UTF-8">
+    <title>Particle + Hidden Text</title>
+    <style>
+
+        @font-face {
+            font-family: 'Jassmin';
+            src: url('Jassmin Typo.ttf') format('ttf');
+            src: url('Jassmin Typo.otf') format('otf');
+        }
+        @font-face {
+            font-family: sans-light;
+            src: url(/font/IRANSansWeb_Light.ttf);
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #0f0f0f;
+        }
+        canvas {
+            display: block;
+        }
+
+    </style>
+    </head>
+    <body>
+        
+        <audio id="birthdayAudio" src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3"></audio>
+        <canvas id="canvas"></canvas>
+        <script>
+            
+            const canvas = document.getElementById("canvas");
+            const c = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            window.addEventListener("resize", () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+
+            const isMobile = /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent);
+
+
+            const colorArray = ['#ffffff','#239b56', '#b7950b', '#2874a6', '#943126', '#717d7e', '#52be80', '#af7ac5'];
+            const circleArray = [];
+            const particleCount = 200;
+
+            const mouse = {
+                x: -999,
+                y: -999,
+                radius: 100
+            };
+
+            window.addEventListener("mousemove", function (e) {
+                mouse.x = e.x ;
+                mouse.y = e.y ;
+            });
+
+            window.addEventListener("touchmove", function (e) {
+                e.preventDefault(); // جلوگیری از اسکرول صفحه
+                const touch = e.touches[0];
+                mouse.x = touch.clientX - 100;
+                mouse.y = touch.clientY - 180;
+            }, { passive: false });
+
+            function Circle(x, y, dx, dy, radius) {
+                this.x = x;
+                this.y = y;
+                this.dx = dx;
+                this.dy = dy;
+                this.radius = radius;
+                this.color = colorArray[Math.floor(Math.random() * colorArray.length)];
+
+                this.draw = function () {
+                c.beginPath();
+                c.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+                c.fillStyle = this.color;
+                c.fill();
+                };
+
+                this.update = function () {
+                if (this.x + this.radius > innerWidth || this.x - this.radius < 0) this.dx = -this.dx;
+                if (this.y + this.radius > innerHeight || this.y - this.radius < 0) this.dy = -this.dy;
+
+                this.x += this.dx;
+                this.y += this.dy;
+
+                // Interaction
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < mouse.radius) {
+                    const angle = Math.atan2(dy, dx);
+                    this.x -= Math.cos(angle) * 3;
+                    this.y -= Math.sin(angle) * 3;
+                }
+
+                this.draw();
+                };
+            }
+
+            for (let i = 0; i < particleCount; i++) {
+                
+                const radius = isMobile ? Math.random() * 7 : Math.random() * 5;
+
+                // let radius = Math.random() * 3;
+                let x = Math.random() * (innerWidth - radius * 2) + radius;
+                let y = Math.random() * (innerHeight - radius * 2) + radius;
+                let dx = (Math.random() - 0.5) * 2;
+                let dy = (Math.random() - 0.5) * 2;
+                circleArray.push(new Circle(x, y, dx, dy, radius));
+            }
+
+            function drawLines() {
+                for (let i = 0; i < circleArray.length; i++) {
+                for (let j = i + 1; j < circleArray.length; j++) {
+                    const dx = circleArray[i].x - circleArray[j].x;
+                    const dy = circleArray[i].y - circleArray[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 100) {
+                    c.beginPath();
+                    if (isMobile){
+                        c.lineWidth = 1;
+                    }else{
+                        c.lineWidth = 0.5;
+                    }
+                    
+                    c.moveTo(circleArray[i].x, circleArray[i].y);
+                    c.lineTo(circleArray[j].x, circleArray[j].y);
+                    if (isMobile){
+                         c.strokeStyle = '#ffffff';
+                    }else{
+                        c.strokeStyle = colorArray[Math.floor(Math.random() * colorArray.length)];
+                    }
+                    c.stroke();
+                    c.closePath();
+                    }
+                }
+                }
+            }
+                let gradientOffset = 0; // مقدار اولیه برای جابجایی گرادیانت
+                let textX = canvas.width / 2;
+                let textDirection = 1;
+                let hue = 0;
+                const woodImage = new Image();
+                woodImage.src = 'https://imgur.com/a/D4xbtiI';
+                let woodPattern = null;
+
+                woodImage.onload = () => {
+                woodPattern = c.createPattern(woodImage, 'repeat');
+                };
+            function drawHiddenTextMask() {
+                // ماسک دایره‌ای اطراف موس
+                c.save();
+                c.beginPath();
+                c.arc(mouse.x, mouse.y, mouse.radius, 0, Math.PI * 2);
+                c.clip();
+
+                // سایه
+                c.shadowColor = `hsl(${(hue + 180) % 360}, 100%, 70%)`;
+                c.shadowBlur = 40;
+
+                // بزرگنمایی (مثل ذره‌بین)
+                c.translate(mouse.x, mouse.y);
+                c.scale(1.5, 1.5); // مقدار زوم
+                c.translate(-mouse.x, -mouse.y);
+
+                // متن مخفی که فقط داخل ماسک نمایش داده می‌شود
+                let width = canvas.width;
+                let gradient = c.createLinearGradient(gradientOffset % width, 0, (gradientOffset % width) + width, 0);
+                gradient.addColorStop(0,     "#ff00ff");
+                gradient.addColorStop(0.25,  "#00ffff");
+                gradient.addColorStop(0.5,   "#ffff00");
+                gradient.addColorStop(0.75,  "#00ff00");
+                gradient.addColorStop(1,     "#ff00ff");  // همان رنگ اول برای بسته شدن حلقه
+                
+
+                //گرادیانت پلاسما
+                let gradient2 = c.createLinearGradient(0, 0, canvas.width, 0);
+                for (let i = 0; i <= 1; i += 0.1) {
+                    let h = (hue + i * 360) % 360;
+                    gradient2.addColorStop(i, `hsl(${h}, 100%, 50%)`);
+                }
+                
+                c.fillStyle = gradient2;
+                c.font = "bold 80px sans-light";
+                c.textAlign = "center";
+                c.shadowColor = "#00ffff";       // رنگ سایه یا گلو
+                c.shadowBlur = 50;               // شدت پخش شدن سایه (هرچه بیشتر = نرم‌تر)
+                c.shadowOffsetX = 0;             // جابجایی افقی سایه
+                c.shadowOffsetY = 0;             // جابجایی عمودی سایه
+                c.fillText("تولدم خیلی مبارک", canvas.width / 2, canvas.height / 2);
+                // c.fillStyle = gradient;
+                c.fillText("من روح الله زنگباری ", textX , canvas.height / 3);
+                
+
+                drawButton()
+
+                c.restore();
+
+                // 🔵 پایه ذره‌بین
+                let angle = Math.PI / 3; // زاویه ۴۵ درجه
+                let handleLength = 60;
+                let handleWidth = 10;
+
+                let x1 = mouse.x + Math.cos(angle) * mouse.radius;
+                let y1 = mouse.y + Math.sin(angle) * mouse.radius;
+                let x2 = x1 + Math.cos(angle) * handleLength;
+                let y2 = y1 + Math.sin(angle) * handleLength;
+
+                // if (woodPattern) {
+                //     c.beginPath();
+                //     c.moveTo(x1, y1);
+                //     c.lineTo(x2, y2);
+                //     c.lineWidth = handleWidth;
+                //     c.strokeStyle = woodPattern;
+                //     c.lineCap = "round";
+                //     c.stroke();
+                // }
+
+                // گرادیانت چوبی
+                let woodGradient = c.createLinearGradient(x1, y1, x2, y2);
+                woodGradient.addColorStop(0, "#8B4513"); // قهوه‌ای تیره
+                woodGradient.addColorStop(0.5, "#A0522D"); // قهوه‌ای متوسط
+                woodGradient.addColorStop(1, "#CD853F"); // قهوه‌ای روشن
+
+                c.beginPath();
+                c.moveTo(x1, y1);
+                c.lineTo(x2, y2);
+                c.lineWidth = handleWidth;
+                c.strokeStyle = woodGradient;
+                c.lineCap = "round";
+                c.stroke();
+
+                // لایه درخشش براق روی دسته چوبی
+                c.beginPath();
+                c.moveTo(x1 + 1, y1 + 1);
+                c.lineTo(x2 + 1, y2 + 1);
+                c.lineWidth = 2;
+                c.strokeStyle = "rgba(255, 255, 255, 0.5)";
+                c.stroke();
+
+
+                // کشیدن قاب دور ذره‌بین
+                c.beginPath();
+                c.arc(mouse.x, mouse.y, mouse.radius, 0, Math.PI * 2);
+                c.strokeStyle = "rgba(255, 255, 255, 0.5)";
+                c.lineWidth = 3;
+                c.stroke();
+
+
+                
+
+            }
+            
+            //////////////// پس زمینه  ///////////////
+            const stars = [];
+
+            class Star {
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.radius = Math.random() * 1.5 + 0.5;
+                    this.alpha = Math.random();
+                    this.delta = Math.random() * 0.02 + 0.005;
+                }
+
+                update() {
+                    this.alpha += this.delta;
+                    if (this.alpha <= 0 || this.alpha >= 1) {
+                    this.delta = -this.delta;
+                    }
+                }
+
+                draw() {
+                    c.beginPath();
+                    c.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    c.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+                    c.fill();
+                }
+            }
+
+            // تولید ستاره‌ها
+            for (let i = 0; i < 300; i++) {
+            stars.push(new Star());
+            }
+
+            const button = {
+                x: canvas.width - 200  ,
+                y: canvas.height - 100 ,
+                width: 100,
+                height: 50,
+                text: "موزیک",
+                backgroundColor: "#0f0f0f",
+                textColor: "#fff"
+            };
+            const button2 = {
+                x: 100  ,
+                y: canvas.height -100  ,
+                width: 100,
+                height: 50,
+                text: "خانه",
+                backgroundColor: "#0f0f0f",
+                textColor: "#fff",
+                link: "/index.html"
+            };
+            function roundRect(ctx, x, y, width, height, radius) {
+                c.beginPath();
+                c.moveTo(x + radius, y);
+                c.lineTo(x + width - radius, y);
+                c.quadraticCurveTo(x + width, y, x + width, y + radius);
+                c.lineTo(x + width, y + height - radius);
+                c.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                c.lineTo(x + radius, y + height);
+                c.quadraticCurveTo(x, y + height, x, y + height - radius);
+                c.lineTo(x, y + radius);
+                c.quadraticCurveTo(x, y, x + radius, y);
+                c.closePath();
+                c.fill();
+            }
+
+            function drawButton() {
+                // مستطیل
+                c.fillStyle = button.backgroundColor;
+                roundRect(c, button.x , button.y , button.width, button.height, 15); // عدد ۱۵ یعنی شعاع گوشه
+
+                // متن
+                c.font = "20px Tahoma";
+                c.fillStyle = button.textColor;
+                c.textAlign = "center";
+                c.textBaseline = "middle";
+                c.fillText(button.text, button.x + button.width / 2 , button.y + button.height / 2 );
+
+                //رسم دکمه دوم برگشت به خانه
+                c.fillStyle = button2.backgroundColor;
+                roundRect(c, button2.x, button2.y, button2.width, button2.height, 15); // عدد ۱۵ یعنی شعاع گوشه
+
+                // متن
+                c.font = "20px Tahoma";
+                c.fillStyle = button2.textColor;
+                c.textAlign = "center";
+                c.textBaseline = "middle";
+                c.fillText(button2.text, button2.x + button2.width / 2 , button2.y + button2.height / 2);
+            }
+
+            canvas.addEventListener("click", function (e) {
+                const rect = canvas.getBoundingClientRect();
+                const mouseX = e.clientX - rect.left;
+                const mouseY = e.clientY - rect.top;
+
+                if (
+                    mouseX >= button.x &&
+                    mouseX <= button.x + button.width &&
+                    mouseY >= button.y &&
+                    mouseY <= button.y + button.height
+                ) {
+                    document.getElementById("birthdayAudio").play();
+                }
+                if (
+                    mouseX >= button2.x &&
+                    mouseX <= button2.x + button2.width &&
+                    mouseY >= button2.y &&
+                    mouseY <= button2.y + button2.height
+                ) {
+                    window.open(button2.link, "_blank");
+                }
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                c.clearRect(0, 0, innerWidth, innerHeight);
+                drawButton();
+
+
+                // پس‌زمینه شب
+                c.fillStyle = "#000";
+                c.fillRect(0, 0, canvas.width, canvas.height);
+
+                // کشیدن ستاره‌ها
+                stars.forEach(star => {
+                    star.update();
+                    star.draw();
+                });
+
+
+                // متن پنهان با ماسک
+                drawHiddenTextMask();
+
+                // ذرات و خطوط
+                for (let i = 0; i < circleArray.length; i++) {
+                circleArray[i].update();
+                }
+                drawLines();
+
+                //گرادینت متن
+                gradientOffset += 5; // عدد بیشتر = سرعت بیشتر
+                if (gradientOffset > canvas.width) gradientOffset = 0;
+
+                // حرکت رفت‌وبرگشتی متن
+                textX += 1.5 * textDirection;
+                if (textX > canvas.width - 200 || textX < 200) {
+                textDirection *= -1;
+                }
+
+                //گرادینت پلاسما
+                hue += 2;
+                if (hue > 360) hue = 0;
+
+                textX += 1.5 * textDirection;
+                if (textX > canvas.width - 200 || textX < 200) {
+                textDirection *= -1;
+                }
+
+            }
+
+            animate();
+
+            window.addEventListener("resize", () => {
+                canvas.width = innerWidth;
+                canvas.height = innerHeight;
+            });
+            
+        </script>
+    </body>
+</html>

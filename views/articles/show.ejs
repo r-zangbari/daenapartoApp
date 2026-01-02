@@ -1,0 +1,109 @@
+<link rel="stylesheet" href="/css/index.css">
+
+<style>
+    body{
+        margin-top: 200px;
+    }
+    .article-card {
+      
+      display: flex;
+      
+      flex-direction: column;
+  }
+  .article{
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    height: 500px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    margin: 0 auto;
+    margin-bottom: 50px;
+    padding: 30px;
+    
+  }
+
+  .article h1{
+    margin: 0 0 4px;
+    color: #333;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .article div{
+    margin: 0 0 6px;
+    color: #666;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .content{
+    background-color: aliceblue;
+    padding: 20px;
+    overflow: auto;
+    box-shadow:inset 0 0px 30px rgba(0,0,0,0.15);
+    border-radius: 10px;
+    direction: rtl;
+  }
+
+  .article a{
+    display: flex;
+    flex-direction: row;
+    justify-content:space-between;
+    align-items: center;
+    background: #8FBC8F;
+    padding: 10px;
+    
+    margin-top: 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #171414;
+    font-size: 12px;
+  }
+
+  .article a:hover {
+    background: #27ae60;
+    color: #E8F7DE;
+    box-shadow:2px 2px 5px rgba(0, 0, 0, 0.3);;
+}
+</style>
+
+
+
+<%- include('../partials/header') %>
+
+
+
+<article class="article-card">
+  <main class="article">
+    <h1><%= article.title %></h1>
+
+    <div class="content">
+      <%= article.content %>
+    </div>
+
+    <% if (article.tags.length) { %>
+      <p>برچسب‌ها:
+        <% article.tags.forEach(tag => { %>
+          <span><%= tag %></span>
+        <% }) %>
+      </p>
+    <% } %>
+
+    <a href="/<%= article.slug %>">مشاهده</a>
+  </main>
+</article>
+
+
+
+
+
+<%- include('../partials/footer') %>

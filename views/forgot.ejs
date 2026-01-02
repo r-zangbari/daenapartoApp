@@ -1,0 +1,21 @@
+
+<link rel="stylesheet" href="/css/index.css">
+<link rel="stylesheet" href="/css/register.css">
+
+
+<div class="container">
+    <h2>فراموشی رمز</h2>
+    <form method="post" action="/auth/forgot-password" class="register" id="myForm">
+        <input type="email" name="email" placeholder="ایمیل" required />
+        <button type="submit" class="submitName" style="width: 150px;">ارسال لینک بازیابی</button>
+    </form class="container">
+
+    
+    <% if (error) { %>
+        <p style="color:red"><%= error %></p>
+    <% } %>
+
+    <% if (message) { %>
+        <p style="color:green"><%= message %></p>
+    <% } %>
+</div>

@@ -1,0 +1,100 @@
+.saidbarOfPadcast {
+  width: 200px;
+  background: #2c3e50;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  border-radius: 10px;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+}
+
+.saidbarOfPadcast a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.saidbarOfPadcast a:hover {
+  background: #1abc9c;
+  transform: translateX(-5px);
+}
+
+.padcasts {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.BVoice{
+    padding: 10px;
+    margin: 20px;
+    width: 400px;
+    height: 40px;
+    background-color: #48a74b;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border: 5px none;
+    border-radius: 10px;
+    transition: 0.5s;
+}
+
+.BVoice:hover{
+    box-shadow:inset 0px 0px 8px #E8F7DE;
+    width: 800px;
+}
+
+.BVoice audio{
+    height: 30px;
+    
+}
+
+.BVoice img {
+  width: 100px;
+  height: auto;
+}
+
+.Allpadcast {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+
+.content-section {
+  display: none;
+}
+.content-section.active {
+  display: block;
+}
+
+
+
+
+@media (max-width: 768px) {
+  .Allpadcast {
+    flex-direction: column;
+  }
+
+  .saidbarOfPadcast {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .saidbarOfPadcast a {
+    flex: 1;
+    text-align: center;
+  }
+
+  .padcasts {
+    justify-content: center;
+  }
+}
+

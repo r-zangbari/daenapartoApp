@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="/css/Dashboard.css">
+    <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+
+    <%- include('../partials/header') %>
+    <div>
+        <div class="Your-info-bodey" dir="rtl">
+        
+            <div class="name-info">
+                <img id="preview" src="<%= user.avatar %>" width="120">
+                <div>
+                    <h1> <%= user.name %></h1>
+                    <p>عزیز خوش آمدید</p>
+                    <% if (user && user.isadmin) { %>
+                    <a href="/admin">پنل مدیریت</a>
+                    <% } %>
+                </div>
+            
+            </div>
+            <div class="info">
+                <p>نام کاربری: <%= user.username %></p>
+                <p>ایمیل : <%= user.email %></p>
+            </div>
+            <div>
+                <% if (user.bio) { %>
+                <p><%= user.bio %></p>
+                <% } %>
+            </div>
+         </div>
+    
+        <div class="info-Edit-body" dir="rtl">
+            <a href="auth/profile" class="info-Edit">ویرایش پروفایل</a>
+            <a href="/auth/logout" class="logout">خارج شوید</a>
+        </div>
+    
+    
+    </div>
+
+ 
+</body>
+</html>

@@ -1,0 +1,306 @@
+/* ================= BASE ================= */
+body {
+    font-family: Arial, sans-serif;
+    margin-top: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+        "issue issue"
+        "form form"
+        "upload upload"
+        "error email"
+        "changeEmail changePassword"
+        "profile profile";
+
+    gap: 10px;
+    min-height: 100vh;
+    overflow-y: auto;
+    width: 80%;
+    padding: 50px;
+    padding-bottom: 100px;
+    margin-bottom: 50px;
+
+    background-color: #EBF7E3;
+    
+    border-radius: 10px;
+    box-shadow: 0 0 5px rgba(109,108,108,.5);
+}
+
+/* ================= AREAS ================= */
+.issue {
+    grid-area: issue;
+    text-align: center;
+}
+
+.container h2{
+    color: rgb(123, 123, 123);
+}
+
+.changeName {
+    grid-area: form;
+}
+
+.change-email {
+    text-align: center;
+    grid-area: changeEmail;
+}
+
+.change-password {
+    text-align: center;
+    grid-area: changePassword;
+}
+
+.profile-link {
+    padding: 50px;
+    margin-top: 200px;
+    grid-area: profile;
+}
+
+/* ================= FORM ================= */
+.register {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    height:100%;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: #C6E9AF;
+    box-shadow: inset 0 0 5px rgba(109,108,108,.5);
+}
+
+.register input,textarea {
+    width: 400px;
+    margin: 30px 0;
+    padding: 10px;
+
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #EBF7E3;
+    outline: none;
+
+    transition: border-color .3s ease, background-color .3s ease;
+}
+
+.register input:focus {
+    background-color: #f4fdee;
+}
+
+.register input:focus:invalid {
+    border-color: red;
+}
+
+.register input:valid {
+    border-color: greenyellow;
+}
+
+.register input::placeholder {
+    text-align: end;
+    font-weight: bold;
+    color: #a0a39e;
+}
+
+.upload-profile{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #C6E9AF;
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 100px;
+    grid-area: upload;
+    box-shadow: inset 0 0 5px rgba(109,108,108,.5);
+}
+.upload-profile input{
+     
+     padding: 5px;
+}
+
+/* ================= BUTTON ================= */
+
+.submitName {
+    padding: 10px 10px;
+    border: none;
+    border-radius: 5px;
+
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    
+    background-color: #E4FBD5;
+    color: #eeaf10;
+}
+
+.submitName:hover {
+    background-color: #48a74b;
+    color: #fff;
+    box-shadow: 0 0 3px rgba(109,108,108,.5);
+}
+
+/* ================= PROFILE ================= */
+.profile-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    
+    
+    border-radius: 10px;
+    background-color: #C6E9AF;
+    box-shadow: inset 0 0 5px rgba(109,108,108,.5);
+}
+
+.profile-link a {
+    padding: 10px 16px;
+    border-radius: 5px;
+
+    background-color: #E4FBD5;
+    color: #eeaf10;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.profile-link a:hover {
+    background-color: #48a74b;
+    color: #fff;
+    box-shadow: 0 0 3px rgba(109,108,108,.5);
+}
+
+/* ================= TEXT ================= */
+h2 {
+    color: #eeaf10;
+    cursor: default;
+}
+
+.enter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+}
+
+.enter button:hover {
+    box-shadow: inset 0 0 5px rgba(109,108,108,.5);
+}
+
+/* ================= INFO ================= */
+.show-email {
+    grid-area: email;
+    text-align: center;
+    color: #eeaf10;
+}
+
+.show-email span {
+    color: #3e3e3d;
+}
+
+.show-email span:hover {
+    color: #1c1e1c;
+}
+
+.error {
+    grid-area: error;
+    text-align: center;
+}
+
+
+
+/* =====================
+   Tablet & Mobile
+===================== */
+
+
+
+@media (max-width: 768px) {
+  body {
+    
+    display: block;
+    margin: 0 auto;
+    margin-top: 100px;
+  }
+
+  .container {
+    width: 95%;
+    padding: 20px;
+    margin: 0 auto;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "issue"
+      "form"
+      "upload"
+      "error"
+      "email"
+      "changeEmail"
+      "changePassword"
+      "profile";
+    gap: 20px;
+    justify-items: center;
+    align-items: start;
+    text-align: center;
+  }
+  .register{
+    width: 75%;
+  }
+  
+  .register input,
+  .register textarea {
+    width: 90%;
+    margin: 20px 0;
+  }
+
+  .upload-profile {
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 50px;
+  }
+
+  .profile-link {
+    margin-top: 50px;
+    padding: 30px;
+  }
+
+  .submitName {
+    width: 80%;
+    margin-top: 10px;
+  }
+
+  .show-email {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .error {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+
+
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    body {
+        margin-top: 150px;
+    }
+
+    .container {
+        width: 90%;
+        padding: 30px;
+        
+    }
+
+    .register input {
+        width: 100%;
+    }
+}

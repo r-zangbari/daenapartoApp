@@ -1,0 +1,15 @@
+{
+    "name" : "apps",
+    "db": {
+        "address": "mongodb://localhost:27017/authProject"
+    },
+    "jwt_key" : "dfgsdfsdfs3423fdgr454trfddgfghhgfh",
+    "email": {
+        "host": "mail.daenaparto.ir",
+        "port": 465,
+        "secure": true,
+        "user": "r.zangbari@daenaparto.ir",
+        "pass": "bE_U8@ntl[!=eFFe"
+    },
+    "base_url": "http://localhost:5000"
+}

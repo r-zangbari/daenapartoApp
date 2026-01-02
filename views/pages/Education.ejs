@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/42b8ed273c.js" crossorigin="anonymous"></script>
+    
+    
+    <link rel="stylesheet" href="/css/Education.css">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="icon" type="image/png" href="/icon/logo3.png">
+    <script src="/js/education_rifinery.js" type="module"></script>
+    <title>دائِنا پرتو</title>
+
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>    
+</head>
+<body id="up">
+        <%- include('../partials/header') %>
+
+    
+        <div class="Allpadcast" >
+                <div class="saidbarOfPadcast" >
+                    <a href="#" onclick="showContent('Refinery')">پالایشگاه</a>
+                    <a href="#" onclick="showContent('Electronics')">الکترونیک</a>
+                    <a href="#" onclick="showContent('web-developer')">توسعه دهنده وب</a>
+                    <a href="#" onclick="showContent('Other')">مطالب دیگر علمی</a>
+                </div>
+                <!-- <hr class="education-hr"> -->
+                 
+                <div class="padcasts">
+                    
+                    <%- include('../pages/refinery-education') %>
+
+                    <div id="Electronics" class="content-section">
+                        <p>الکترونیک</p>
+                    </div>
+
+                    <div id="web-developer" class="content-section">
+                        <p>توسعه دهنده وب</p>
+                    </div>
+
+                    <div id="Other" class="content-section">
+                        <p>مطالب دیگر علمی</p>
+                    </div>
+                </div>
+        </div>     
+
+        
+        <%- include('../partials/footer') %>
+    <script>
+        function showContent(id) {
+        // همه بخش‌ها رو پنهان کن
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.classList.remove('active');
+        });
+
+        // بخش انتخاب‌شده رو نمایش بده
+        document.getElementById(id).classList.add('active');
+        }
+
+    </script> 
+    
+    <script type="module" src="/js/index.js"></script>
+    
+</body>
+</html>

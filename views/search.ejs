@@ -1,0 +1,33 @@
+<h2>جستجوی مقالات</h2>
+
+<form action="/search" method="GET">
+  <input
+    type="text"
+    name="q"
+    placeholder="جستجوی مقاله..."
+    value="<%= q || '' %>"
+    autocomplete="off"
+  >
+</form>
+
+<h2>نتایج جستجو برای "<%= query %>"</h2>
+
+<% if (fromCache) { %>
+  <small>نتایج از کش</small>
+<% } %>
+
+<% if (articles.length === 0) { %>
+  <p>موردی یافت نشد</p>
+<% } %>
+
+<ul>
+  <% articles.forEach(article => { %>
+    <li>
+      <a href="/<%= article.slug %>">
+        <%= article.title %>
+      </a>
+      <p><%= article.excerpt %></p>
+    </li>
+  <% }) %>
+</ul>
+
