@@ -1,11 +1,70 @@
-<h1>پنل مدیریت</h1>
+<style>
+  body{
+    margin-top: 200px;
+  }
+  .admin-dashboard-content {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+}
 
-<ul>
-  <li>📄 تعداد مقالات: <%= articlesCount %></li>
-  <li>👤 تعداد کاربران: <%= usersCount %></li>
-</ul>
+.admin-dashboard-content h1 {
+  font-size: 24px;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
 
-<hr>
+.admin-dashboard-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
 
-<a href="/admin/articles">مدیریت مقالات</a> |
-<a href="/admin/users">مدیریت کاربران</a>
+.admin-dashboard-content ul li {
+  font-size: 16px;
+  margin: 10px 0;
+  color: #34495e;
+}
+
+.admin-dashboard-content hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 20px 0;
+}
+
+.admin-dashboard-content a {
+  display: inline-block;
+  margin: 10px;
+  padding: 10px 15px;
+  background: #8FBC8F;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.admin-dashboard-content a:hover {
+  background: #29b029;
+  box-shadow:  0px 0px 5px rgba(109, 108, 108, 0.5);
+}
+</style>
+
+<%- include('../partials/header') %>
+<div class="admin-dashboard-content">
+  <h1>پنل مدیریت</h1>
+
+  <ul>
+    <li>📄 تعداد مقالات: <%= articlesCount %></li>
+    <li>👤 تعداد کاربران: <%= usersCount %></li>
+  </ul>
+
+  <hr>
+
+  <a href="/admin/articles">مدیریت مقالات</a> |
+  <a href="/admin/users">مدیریت کاربران</a>
+</div>

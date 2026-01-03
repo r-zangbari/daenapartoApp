@@ -23,23 +23,30 @@
             <input  type="password" id="password"  name="password" placeholder="رمز عبور" required>
 
             <button type="submit" class="submitName">ورود</button>
-            <a href="/auth/google" class="google-btn">
-            ورود با گوگل
-            </a>
+            <div class="google-login">
+                
+                <a href="/auth/google" class="google-btn">
+                <img width="48" height="48" src="https://img.icons8.com/fluency/48/google-logo.png" alt="google-logo"/>
+                ورود با گوگل
+                </a>
+            </div>
             
         </form>
 
 
             <div class="enter"></div>
-            <p>
-                <a href="/auth/forgot">رمز عبور را فراموش کرده‌ام</a>
-            </p>
-            <p>
-            ایمیلت تأیید نشده؟
-            <a href="/auth/resend">ارسال مجدد لینک تأیید</a>
-            <h3>هنوز ثبت نام نکرده ام</h3>
-            <button class="submitName" onclick="window.location.href='/auth/register';">ثبت نام</button>
-            </p>
+            
+            <div class="resending">
+                <p>
+                    <a href="/auth/forgot">رمز عبور را فراموش کرده‌ام</a>
+                </p>
+                <div>
+                    <a href="/auth/resend">ارسال مجدد لینک تأیید</a>
+                    <h3>ایمیلت تأیید نشده؟</h3>
+                </div>
+                <h3>هنوز ثبت نام نکرده ام</h3>
+                <button class="submitName submitNameBackground" onclick="window.location.href='/auth/register';">ثبت نام</button>
+            </div>
         
 
             

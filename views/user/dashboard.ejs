@@ -5,21 +5,21 @@
     <title>User Dashboard</title>
     <link rel="stylesheet" href="/css/Dashboard.css">
     <link rel="stylesheet" href="/css/index.css">
+
 </head>
 <body>
 
     <%- include('../partials/header') %>
-    <div>
+    
+    <div class="Your-info-content">
+         <canvas id="canvas" ></canvas>
         <div class="Your-info-bodey" dir="rtl">
-        
+           
             <div class="name-info">
                 <img id="preview" src="<%= user.avatar %>" width="120">
                 <div>
                     <h1> <%= user.name %></h1>
                     <p>عزیز خوش آمدید</p>
-                    <% if (user && user.isadmin) { %>
-                    <a href="/admin">پنل مدیریت</a>
-                    <% } %>
                 </div>
             
             </div>
@@ -32,16 +32,21 @@
                 <p><%= user.bio %></p>
                 <% } %>
             </div>
-         </div>
+        </div>
     
         <div class="info-Edit-body" dir="rtl">
             <a href="auth/profile" class="info-Edit">ویرایش پروفایل</a>
+            
+            <% if (user && user.isadmin) { %>
+                    <a href="/admin">پنل مدیریت</a>
+            <% } %>
+
             <a href="/auth/logout" class="logout">خارج شوید</a>
         </div>
     
     
     </div>
 
- 
+    <script src="/js/dashboardCanvas.js"></script>
 </body>
 </html>

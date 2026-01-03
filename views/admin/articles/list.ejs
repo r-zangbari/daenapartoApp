@@ -1,29 +1,131 @@
-<h2>مقالات</h2>
 
-<a href="/admin/articles/create">➕ مقاله جدید</a>
+<style>
+  body{
+    margin-top: 200px;
+  }
+  .articles-List {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fdfdfd;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
 
-<table border="1" width="100%">
-  <tr>
-    <th>عنوان</th>
-    <th>content</th>
-    <th>عملیات</th>
-    <th>ویرایش</th>
-    <th>حذف</th>
-  </tr>
+.articles-List h2 {
+  font-size: 22px;
+  color: #2c3e50;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  text-align: center;
+}
 
-  <% articles.forEach(article => { %>
+.articles-List > a {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 8px 14px;
+  background: #8FBC8F;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.articles-List > a:hover {
+  background: #48a74b;
+}
+
+.articles-List table {
+  border-radius: 5px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  border: none;
+}
+
+.articles-List th {
+  background: #7c888f;
+  border-radius: 5px;
+  color: #fff;
+  padding: 10px;
+  text-align: center;
+}
+
+.articles-List td {
+  border-radius: 5px;
+  padding: 10px;
+  border: none;
+  text-align: center;
+}
+
+.articles-List tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.articles-List a {
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 12px;
+  
+  color: #373934;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.articles-List a:hover {
+  background: #23e13c;
+  box-shadow:  0px 0px 5px rgba(109, 108, 108, 0.5);
+}
+
+.articles-List button {
+  padding: 6px 12px;
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.articles-List button:hover {
+  background: #c0392b;
+  box-shadow:  0px 0px 5px rgba(109, 108, 108, 0.5);
+}
+</style>
+
+<%- include('../../partials/header') %>
+<div class="articles-List">
+  <h2>مقالات</h2>
+
+  <a href="/admin/articles/create">➕ مقاله جدید</a>
+
+  <table border="1" width="100%">
     <tr>
-      <td><%= article.title %></td>
-      <td><%= article.content %></td>
-      <td>
-        <a href="/<%= article.slug %>">مشاهده</a>
-      </td>
-      <td><a href="/admin/articles/<%= article._id %>/edit">ویرایش</a></td>
-      <td>
-        <form action="/admin/articles/<%= article._id %>/delete" method="post" style="display:inline">
-          <button onclick="return confirm('حذف شود؟')">حذف</button>
-        </form>
-      </td>
+      <th>عنوان</th>
+      <th>content</th>
+      <th>عملیات</th>
+      <th>ویرایش</th>
+      <th>حذف</th>
     </tr>
-  <% }) %>
-</table>
+
+    <% articles.forEach(article => { %>
+      <tr>
+        <td><%= article.title %></td>
+        <td><%= article.content %></td>
+        <td>
+          <a href="/<%= article.slug %>">مشاهده</a>
+        </td>
+        <td><a href="/admin/articles/<%= article._id %>/edit">ویرایش</a></td>
+        <td>
+          <form action="/admin/articles/<%= article._id %>/delete" method="post" style="display:inline">
+            <button onclick="return confirm('حذف شود؟')">حذف</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+
+</div>

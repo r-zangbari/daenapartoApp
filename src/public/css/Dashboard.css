@@ -1,6 +1,7 @@
 body{
     margin-top: 200px;
-    background-image: url('/image/NatureTechnology.png');
+    overflow-x: hidden;
+    background-image: url('/image/GalexsyTechnology.png');
     background-size:cover;
     background-position: center;
     background-repeat:no-repeat;
@@ -8,17 +9,24 @@ body{
     
 }
 
-
+.Your-info-content{
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    justify-content:space-between;
+}
 
 .Your-info-bodey{
 
     display: flex;
+    position: relative;
     flex-direction: row;
     justify-content:space-around;
     align-items: center;
     padding: 20px;
+    height: 650px;
     padding-bottom: 200px;
-    
+    z-index: 1;
     
     box-shadow:  0px 0px 5px rgba(109, 108, 108, 0.5);
     
@@ -34,7 +42,7 @@ body{
     border-radius: 50%;
     
     padding: 20px;
-    color: rgb(79, 79, 79);
+    color: rgb(255, 255, 255);
     
     border-radius: 5px;
     box-shadow:inset  0px 0px 5px rgba(109, 108, 108, 0.5);
@@ -56,16 +64,28 @@ body{
     
     
 }
+.name-info a{
+    text-decoration: none;
+    padding: 5px;
+    margin-top: 10px;
+}
 
 .info{
     
     padding: 20px;
 }
 
+.info p{
+    color: rgb(255, 255, 255);
+    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.5);
+}
+
 .info-Edit-body{
     display: flex;
     flex-direction: row;
     justify-content: start;
+    
+
     /* box-shadow:  0px 0px 5px rgba(109, 108, 108, 0.5); */
     /* background-color: rgb(114, 171, 221); */
 }
@@ -79,7 +99,18 @@ body{
         text-shadow: -2px -2px 4px rgba(0, 0, 0, 0.2);
     }
 }
+/*====================================canvas================================*/
 
+#canvas {
+    height: auto;
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    opacity: 30%;
+    z-index: -1;
+    pointer-events: none;
+}
 
 /*====================================ریسپانسیو================================*/
 
@@ -87,6 +118,8 @@ body{
 @media (max-width: 768px){
     .Your-info-bodey{
         flex-direction: column;
+        
+        
     }
 
     .name-info{
@@ -101,5 +134,20 @@ body{
         text-align: start;
         margin: 0 auto;
         margin-top: 50px;
+    }
+
+    #canvas{
+        
+        top: 0;
+        left: 0;
+        right: 0;
+    }
+}
+
+
+
+@media (max-width: 1024px) and (min-width: 769px){
+    .info-Edit-body{
+        height: 250px;
     }
 }

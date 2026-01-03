@@ -69,7 +69,7 @@ const userSchema = new mongoose.Schema({
     },
 
 
-    isAdmin: {
+    isadmin: {
         type: Boolean,
         default: false
     }

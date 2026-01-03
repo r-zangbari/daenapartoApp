@@ -3,7 +3,7 @@
 =============================== */
 * {
     box-sizing: border-box;
-    font-family: 'Arial', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 :root {
@@ -105,7 +105,7 @@ body {
 
 .submitName {
     margin-top: 15px;
-    width: 100%;
+    width: 200px;
     padding: 12px;
     border: none;
     border-radius: 5px;
@@ -121,6 +121,40 @@ body {
     color: white;
     box-shadow: var(--box-shadow);
 }
+
+.submitNameBackground{
+    background-color: var(--card-bg);
+}
+
+.google-login{
+    background-color: #ffffff;
+    display: flex;
+    width: 200px;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 5px;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+
+}
+.google-login a{
+    text-decoration: none;
+    color: #3e3e3d;
+    padding: 5px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    font-weight: bold;
+    
+}
+.google-login:hover{
+   box-shadow: var(--box-shadow);
+}
+
 
 /* ===============================
    Enter / Login link
@@ -160,6 +194,32 @@ body {
     color: var(--success-color);
 }
 
+
+.resending{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.resending a{
+    text-decoration: none;
+    
+}
+
+.resending a:hover{
+    text-decoration: underline;
+}
+.resending div{
+    
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    width: 300px;
+    padding: 5px;
+}
+
 /* ===============================
    Mobile & Tablet Responsive
 =============================== */
@@ -183,10 +243,11 @@ body {
     }
 
     .register input,
-    .submitName,
     .enter button {
         width: 100%;
     }
+    
+    
 
     .container h2 {
         font-size: 20px;
